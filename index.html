@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOSTAKIM ISLAM SAGOR - PERSONAL INFO</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);
+background-size:400% 400%;
+animation:gradientBG 10s ease infinite;
+color:#fff;
+transition:0.4s;
+padding:20px;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+position:relative;
+width:100%;
+max-width:450px;
+padding:45px 25px 30px;
+border-radius:25px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+text-align:center;
+transition:0.4s;
+}
+
+.mode-toggle{
+position:absolute;
+top:15px;
+right:15px;
+width:40px;
+height:40px;
+border-radius:50%;
+border:none;
+background:rgba(255,255,255,0.1);
+color:#fff;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:16px;
+}
+
+.profile-photo{
+width:110px;
+height:110px;
+border-radius:50%;
+border:4px solid #6c5ce7;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+h1{
+font-size:1.6rem;
+background:linear-gradient(45deg,#a29bfe,#fd79a8);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:5px;
+}
+
+.tagline{
+font-size:0.85rem;
+opacity:0.85;
+margin-bottom:20px;
+color:#ccc;
+}
+
+.light .tagline{color:#555;}
+
+/* INFO CARD */
+
+.info-card{
+position:relative;
+padding:20px;
+border-radius:18px;
+margin-bottom:20px;
+text-align:left;
+background:#2d2b55;
+overflow:hidden;
+z-index:1;
+}
+
+.info-card::before{
+content:"";
+position:absolute;
+top:-3px;left:-3px;right:-3px;bottom:-3px;
+background:linear-gradient(90deg,#6c5ce7,#fd79a8,#00cec9,#6c5ce7);
+background-size:300% 300%;
+border-radius:22px;
+z-index:-2;
+animation:borderMove 6s linear infinite;
+}
+
+@keyframes borderMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.info-card::after{
+content:"";
+position:absolute;
+top:4px;left:4px;right:4px;bottom:4px;
+background:#2d2b55;
+border-radius:15px;
+z-index:-1;
+}
+
+.info-row{
+display:flex;
+align-items:center;
+margin-bottom:12px;
+font-size:0.85rem;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.info-row i{
+color:#6c5ce7;
+width:18px;
+}
+
+.info-label{
+font-weight:600;
+opacity:0.9;
+}
+
+.info-value{
+opacity:0.85;
+}
+
+/* SKILLS */
+
+.skills-box{
+background:#1f1d3a;
+padding:18px;
+border-radius:18px;
+border:2px solid #00cec9;
+margin-bottom:20px;
+text-align:left;
+}
+
+.skills-title{
+margin-bottom:15px;
+color:#00cec9;
+font-size:0.9rem;
+}
+
+.skills-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.skill-item{font-size:0.75rem;}
+
+.skill-name{
+display:flex;
+justify-content:space-between;
+margin-bottom:5px;
+}
+
+.progress{
+width:100%;
+height:6px;
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+background:linear-gradient(90deg,#00cec9,#81ecec);
+}
+
+/* CONTACT */
+
+.contact-box{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.contact-box a{
+padding:10px;
+border-radius:10px;
+text-decoration:none;
+font-size:0.8rem;
+font-weight:600;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+transition:0.3s;
+}
+
+body:not(.light) .contact-box a{
+color:#fff;
+background:rgba(108,92,231,0.15);
+border:1px solid rgba(108,92,231,0.3);
+}
+
+.light .contact-box a{
+background:#ffffff;
+color:#2d3436;
+border:1px solid #dfe6e9;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.light{
+background:#f5f6fa !important;
+color:#222 !important;
+animation:none;
+}
+
+.light .container{background:#ffffff;}
+.light .info-card::after{background:#ffffff;}
+.light .info-card{background:#ffffff;}
+.light .skills-box{background:#f1f2f6;}
+
+footer{
+margin-top:15px;
+font-size:0.75rem;
+opacity:0.6;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<button class="mode-toggle" onclick="toggleMode()">🌙</button>
+
+<img src="https://i.imgur.com/TNPPtjT.jpeg" class="profile-photo">
+
+<h1>MOSTAKIM</h1>
+<p class="tagline">STUDENT & CHATBOT DEVELOPER</p>
+
+<div class="info-card">
+
+<div class="info-row"><i class="fas fa-id-badge"></i><span class="info-label">Name:</span><span class="info-value">MOSTAKIM ISLAM SAGOR</span></div>
+<div class="info-row"><i class="fas fa-graduation-cap"></i><span class="info-label">Education:</span><span class="info-value">HSC</span></div>
+<div class="info-row"><i class="fas fa-user"></i><span class="info-label">Gender:</span><span class="info-value">Male</span></div>
+<div class="info-row"><i class="fas fa-heart"></i><span class="info-label">Relation:</span><span class="info-value">Single</span></div>
+<div class="info-row"><i class="fas fa-calendar-alt"></i><span class="info-label">Age:</span><span class="info-value">20+</span></div>
+<div class="info-row"><i class="fas fa-mosque"></i><span class="info-label">Religion:</span><span class="info-value">Islam</span></div>
+<div class="info-row"><i class="fas fa-map-marker-alt"></i><span class="info-label">Address:</span><span class="info-value">Dhaka, Bangladesh</span></div>
+
+</div>
+
+<div class="skills-box">
+<div class="skills-title">MY SKILLS</div>
+<div class="skills-grid">
+
+<div class="skill-item"><div class="skill-name"><span>HTML</span><span>95%</span></div><div class="progress"><div class="progress-bar" style="width:95%"></div></div></div>
+<div class="skill-item"><div class="skill-name"><span>CSS</span><span>90%</span></div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+<div class="skill-item"><div class="skill-name"><span>JavaScript</span><span>85%</span></div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-item"><div class="skill-name"><span>Python</span><span>50%</span></div><div class="progress"><div class="progress-bar" style="width:92%"></div></div></div>
+
+</div>
+</div>
+
+<div class="contact-box">
+<a href=https://facebook.com/MD.MOSTAKIM.ISLAM.SAGOR"><i class="fab fa-facebook"></i> Facebook</a>
+<a href="https://github.com/mostakim10x"><i class="fab fa-github"></i> GitHub</a>
+<a href="https://wa.me/+8801888000000"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+<a href="https://t.me/M0STAKIM10X" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+</div>
+
+<footer>© 2026 MOSTAKIM ISLAM SAGOR</footer>
+
+</div>
+
+<script>
+function toggleMode(){
+document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
